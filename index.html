@@ -205,8 +205,6 @@ document.querySelectorAll('.dock a[href^="#"]').forEach(a => a.addEventListener(
 <script>
 const fa = o => new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", ...o });
 const shortF = fa({ day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-const stampF = fa({ day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
-const dateF = fa({ day: "numeric", month: "long", year: "numeric" });
 
 
 // تاریخ میلادی را شمسی می‌کند؛ متن‌های دیگر بدون تغییر می‌مانند
@@ -214,14 +212,6 @@ function shamsi(v, f) {
   if (!/^(20\d\d-|(Mon|Tue|Wed|Thu|Fri|Sat|Sun),)/.test(v)) return v;
   const d = new Date(v);
   return isNaN(d) ? v : f.format(d);
-}
-
-// تاریخ و ساعت زیر هر پست
-function postTime(p) {
-  const v = String(p.datetime || p.date || "");
-  const hasClock = /\d{1,2}:\d{2}/.test(v);
-  const out = shamsi(v, hasClock ? stampF : dateF);
-  return [out, p.time].filter(Boolean).join(" — ");
 }
 
 async function loadPosts() {
@@ -240,9 +230,6 @@ async function loadPosts() {
       <article class="card" ${i >= 6 ? "hidden" : ""}>
         <h3>${p.title || "برنامه هیئت"}</h3>
         <p class="clamp">${p.text || ""}</p>
-        <div class="foot">
-          <span>${postTime(p)}</span>
-        </div>
       </article>`).join("");
 
     grid.querySelectorAll("p.clamp").forEach(el => {
