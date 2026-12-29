@@ -94,6 +94,15 @@ section{scroll-margin-top:80px}
 .credit strong{display:block;font-size:1.15rem;margin-bottom:.8rem}
 .credit a{display:flex;flex-direction:column;align-items:center;background:#0b6b45;color:#fff;border-radius:18px;padding:.7rem;font-weight:800;font-size:.95rem}
 .credit a .ltr{font-size:1.2rem}
+
+/* single green tiles */
+#posts-grid{grid-template-columns:minmax(0,1fr);max-width:640px;margin:0 auto;gap:1rem}
+#posts-grid .card:nth-child(n){background:linear-gradient(150deg,#0f4c3a,#1d7a5d);color:#fff;min-height:0;padding:1.3rem 1.1rem}
+#posts-grid .card h3{font-size:1.2rem;font-weight:800;color:#f7df8c;line-height:1.7;margin-bottom:.7rem;padding-bottom:.6rem;border-bottom:1px solid rgba(247,223,140,.4)}
+#posts-grid .card p{font-size:.92rem}
+#posts-grid .text-btn{width:42px;height:42px;flex:none;margin:.7rem auto 0;border-radius:50%;background:#f7df8c;color:#0b3a2c;display:flex;align-items:center;justify-content:center}
+#posts-grid .text-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#posts-grid .text-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -116,7 +125,7 @@ section{scroll-margin-top:80px}
   </section>
   <section id="feed">
     <div class="head"><h2>آخرین برنامه‌ها</h2><span id="sync-status">به‌روزرسانی خودکار هر ساعت</span></div>
-    <div id="posts-grid" class="grid"><div class="card"><p>هنوز برنامه‌ای دریافت نشده است.</p><a class="card-link" href="https://eitaa.com/hayaat_mohajerin" target="_blank" rel="noopener">مشاهده در ایتا ←</a></div></div>
+    <div id="posts-grid" class="grid"><div class="card"><p>هنوز برنامه‌ای دریافت نشده است.</p></div></div>
     <button id="show-all" class="btn" hidden>نمایش برنامه‌های بیشتر</button>
   </section>
   <section id="coord">
@@ -217,7 +226,6 @@ async function loadPosts() {
         <p class="clamp">${p.text || ""}</p>
         <div class="foot">
           <span>${postTime(p)}</span>
-          <a class="card-link" href="${p.link || "https://eitaa.com/hayaat_mohajerin"}" target="_blank" rel="noopener">مشاهده در ایتا ←</a>
         </div>
       </article>`).join("");
 
@@ -244,8 +252,14 @@ async function loadPosts() {
 function addMore(el) {
   const b = document.createElement("button");
   b.className = "text-btn";
-  b.textContent = "ادامه متن";
-  b.onclick = () => { b.textContent = el.classList.toggle("clamp") ? "ادامه متن" : "بستن"; };
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  b.setAttribute("aria-label", "ادامه مطلب");
+  b.setAttribute("aria-expanded", "false");
+  b.onclick = () => {
+    const open = !el.classList.toggle("clamp");
+    b.setAttribute("aria-expanded", open);
+    b.setAttribute("aria-label", open ? "بستن مطلب" : "ادامه مطلب");
+  };
   el.after(b);
 }
 loadPosts();
