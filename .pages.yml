@@ -1,0 +1,24 @@
+content:
+  - name: posts
+    label: Posts
+    type: file
+    path: posts.json
+    fields:
+      - name: source
+        type: string
+      - name: updated_at
+        type: string
+      - name: posts
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: number
+          - name: title
+            type: string
+          - name: text
+            type: rich-text
+          - name: date
+            type: string
+          - name: link
+            type: string
