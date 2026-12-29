@@ -1,22 +1,9 @@
 name: Sync Eitaa Hourly
 
 on:
-
-  # اجرای خودکار هر ساعت (در دقیقه صفر)
   schedule:
-    - cron: '0 * * * *'
-  
-  # اجازه اجرای دستی برای تست
+    - cron: "0 * * * *"
   workflow_dispatch:
-
-  # (اختیاری) اجرا با هر بار پوش کردن کد
-  push:
-    branches: [ "main" ]
-
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
 
 permissions:
   contents: write
