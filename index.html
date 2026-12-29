@@ -77,6 +77,23 @@ section{scroll-margin-top:80px}
 .sub{margin-top:1.5rem}
 .box{flex-direction:column;align-items:flex-start}
 .box .ltr{overflow-wrap:anywhere}
+
+/* program tiles */
+#posts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;align-items:stretch;grid-auto-flow:dense}
+@media(min-width:760px){#posts-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#posts-grid .card{display:flex;flex-direction:column;padding:1rem .8rem;border-radius:26px;text-align:center;min-height:190px;color:#fff;background:linear-gradient(150deg,#0f4c3a,#1d7a5d);border:1px solid rgba(197,155,39,.55)}
+#posts-grid .card:nth-child(4n+2),#posts-grid .card:nth-child(4n+3){background:linear-gradient(150deg,#fffaf0,#f6e7b4);color:var(--text)}
+#posts-grid .card[hidden]{display:none}
+#posts-grid .card h3,#posts-grid .card p,#posts-grid .card-link,#posts-grid .text-btn{color:inherit}
+#posts-grid .card h3{font-size:.92rem;overflow-wrap:anywhere}
+#posts-grid .card p{font-size:.8rem}
+#posts-grid .card p.clamp{-webkit-line-clamp:3}
+#posts-grid .foot{flex-direction:column;align-items:center;gap:.1rem;margin-top:auto;padding-top:.6rem;border-color:rgba(197,155,39,.45);color:inherit;font-size:.72rem}
+#posts-grid .card:has(p:not(.clamp)){grid-column:1/-1}
+.credit{max-width:460px;margin:1.2rem auto 0;padding:1.3rem 1rem;border-radius:24px;background:linear-gradient(135deg,#f7df8c,#c59b27);border:2px solid #0f4c3a;box-shadow:0 12px 30px rgba(197,155,39,.4);color:#0b3a2c}
+.credit strong{display:block;font-size:1.15rem;margin-bottom:.8rem}
+.credit a{display:flex;flex-direction:column;align-items:center;background:#0b6b45;color:#fff;border-radius:18px;padding:.7rem;font-weight:800;font-size:.95rem}
+.credit a .ltr{font-size:1.2rem}
 </style>
 </head>
 <body>
@@ -95,13 +112,6 @@ section{scroll-margin-top:80px}
     <div class="card prose">
       <p>به سایت «هیئات مذهبی مهاجرین افغانستانی خراسان رضوی» خوش آمدید.</p>
       <p>این سایت با هدف ساماندهی، اطلاع‌رسانی و انعکاس برنامه‌های فرهنگی، مذهبی و اجتماعی هیئات و تشکل‌های مهاجرین افغانستانی مقیم استان خراسان رضوی (مشهد مقدس) فعالیت می‌کند. ما تلاش داریم تا با ایجاد یک شبکه ارتباطی منسجم، صدای فرهنگ، معنویت و همدلی جامعه مهاجرین باشیم.</p>
-    </div>
-    <div class="head sub"><h2>اهداف و فعالیت‌ها</h2></div>
-    <div class="grid">
-      <div class="card"><h3>اطلاع‌رسانی دقیق</h3><p>انتشار برنامه‌های روزانه، هفتگی و مناسبتی هیئات مذهبی.</p></div>
-      <div class="card"><h3>تقویت هم‌افزایی</h3><p>ایجاد هماهنگی میان هیئات مختلف و فعالان فرهنگی مهاجرین.</p></div>
-      <div class="card"><h3>ترویج فرهنگ دینی</h3><p>حمایت و پوشش خبری جلسات مذهبی، مراسم عزاداری و برنامه‌های فرهنگی.</p></div>
-      <div class="card"><h3>به‌روزرسانی روزانه</h3><p>انتشار برنامه‌های فرهنگی و مذهبی هر روز صبح در کانال‌های ارتباطی سایت.</p></div>
     </div>
   </section>
   <section id="feed">
@@ -124,9 +134,19 @@ section{scroll-margin-top:80px}
   <section id="social">
     <div class="head"><h2>راه‌های ارتباطی و شبکه‌های اجتماعی</h2></div>
     <div class="box">
-      <p>برای اطلاع از آخرین برنامه‌ها و اخبار سایت، ما را در پیام‌رسان‌های داخلی دنبال کنید:</p>
+      <p>برای اطلاع از آخرین برنامه‌ها و اخبار سایت، ما را در پیام‌رسان‌ها دنبال کنید:</p>
       <p>🌐 سروش (Splus):<br><a class="ltr card-link" href="https://splus.ir/hayaat_mohajerin_mashhad" target="_blank" rel="noopener">https://splus.ir/hayaat_mohajerin_mashhad</a></p>
+      <p>🌐 گروه واتساپ:<br><a class="ltr card-link" href="https://chat.whatsapp.com/JP0xSWyyqqt8IB5Qp6bpjE" target="_blank" rel="noopener">https://chat.whatsapp.com/JP0xSWyyqqt8IB5Qp6bpjE</a></p>
       <p>🌐 ایتا (Eitaa):<br><a class="ltr card-link" href="https://eitaa.com/hayaat_mohajerin" target="_blank" rel="noopener">https://eitaa.com/hayaat_mohajerin</a></p>
+    </div>
+  </section>
+  <section id="goals">
+    <div class="head"><h2>اهداف و فعالیت‌ها</h2></div>
+    <div class="grid">
+      <div class="card"><h3>اطلاع‌رسانی دقیق</h3><p>انتشار برنامه‌های روزانه، هفتگی و مناسبتی هیئات مذهبی.</p></div>
+      <div class="card"><h3>تقویت هم‌افزایی</h3><p>ایجاد هماهنگی میان هیئات مختلف و فعالان فرهنگی مهاجرین.</p></div>
+      <div class="card"><h3>ترویج فرهنگ دینی</h3><p>حمایت و پوشش خبری جلسات مذهبی، مراسم عزاداری و برنامه‌های فرهنگی.</p></div>
+      <div class="card"><h3>به‌روزرسانی روزانه</h3><p>انتشار برنامه‌های فرهنگی و مذهبی هر روز صبح در کانال‌های ارتباطی سایت.</p></div>
     </div>
   </section>
 </main>
@@ -134,10 +154,15 @@ section{scroll-margin-top:80px}
   <div class="links">
     <a href="https://eitaa.com/hayaat_mohajerin" target="_blank" rel="noopener">ایتا</a>
     <a href="https://splus.ir/hayaat_mohajerin_mashhad" target="_blank" rel="noopener">سروش</a>
-    <a href="https://wa.me/989159125295" target="_blank" rel="noopener">واتساپ</a>
+    <a href="https://chat.whatsapp.com/JP0xSWyyqqt8IB5Qp6bpjE" target="_blank" rel="noopener">واتساپ</a>
   </div>
   <p>سایت هیئات مذهبی مهاجرین خراسان رضوی — مشهد مقدس</p>
-  <p>طراحی و ساخت توسط حسنی: <a class="ltr" href="tel:09382049585">09382049585</a></p>
+  <div class="credit">
+    <strong>طراحی و ساخت توسط حسنی</strong>
+    <a href="https://wa.me/989382049585?text=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D8%B3%D8%A7%D8%AE%D8%AA%20%D8%B3%D8%A7%DB%8C%D8%AA%20%D8%AF%D8%A7%D8%B1%D9%85" target="_blank" rel="noopener">
+      <span class="ltr">09382049585</span>
+    </a>
+  </div>
 </footer>
 <nav class="dock" aria-label="منو">
   <a class="on" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg>خانه</a>
