@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هیئات مذهبی مهاجرین خراسان رضوی</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --primary: #0f4c3a;
+      --primary-light: #186a52;
+      --accent: #c59b27;
+      --accent-soft: #fdf8e7;
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --text: #1c2623;
+      --muted: #5b6964;
+      --border: #dfe7e4;
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.75; }
+    a { text-decoration: none; color: inherit; }
+
+    .top-bar { background: #093226; color: #e5f2ed; font-size: 0.85rem; padding: 0.55rem 1rem; }
+    .top-bar-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    .ltr { direction: ltr; display: inline-block; font-weight: 700; }
+
+    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+    .nav-wrap { max-width: 1120px; margin: 0 auto; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
+    .brand img { width: 52px; height: 52px; object-fit: cover; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; }
+    .brand-title { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+    nav { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+    nav a { font-size: 0.92rem; font-weight: 600; }
+    nav a:hover { color: var(--primary); }
+
+    .btn-wa { background: var(--whatsapp); color: #fff !important; padding: 0.55rem 1.05rem; border-radius: 10px; font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+
+    .hero { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; padding: 3.2rem 1rem; text-align: center; }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero-logo { width: 96px; height: 96px; object-fit: cover; border-radius: 20px; border: 3px solid rgba(255,255,255,0.35); background: #fff; margin: 0 auto 1rem; display: block; }
+    .hero h1 { font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 800; margin-bottom: 0.8rem; }
+    .hero p { color: #e5f2ed; margin-bottom: 1.6rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-gold { background: var(--accent); color: #1c2623; padding: 0.7rem 1.35rem; border-radius: 10px; font-weight: 800; }
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,0.65); color: #fff; padding: 0.7rem 1.35rem; border-radius: 10px; font-weight: 600; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.3rem 1rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .section-title { font-size: 1.3rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+    .section-title::before { content: ""; width: 6px; height: 22px; background: var(--accent); border-radius: 4px; }
+    .sync-pill { background: var(--accent-soft); border: 1px solid #ecd99a; color: #7a5c07; font-size: 0.82rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.3rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem; }
+    .card h3 { color: var(--primary); font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; white-space: pre-line; }
+    .card-meta { font-size: 0.82rem; color: var(--primary); font-weight: 700; }
+    .card-link { color: var(--primary); font-weight: 700; font-size: 0.9rem; }
+
+    .coord-box { background: var(--surface); border: 1px solid var(--border); border-right: 5px solid var(--primary); border-radius: 14px; padding: 1.6rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+
+    .credit-section { max-width: 1120px; margin: 0 auto 2rem; padding: 0 1rem; }
+    .credit-card {
+      background: linear-gradient(120deg, #0b3a2c 0%, #135843 55%, #1d6f56 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 1.35rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 12px 28px rgba(15, 76, 58, 0.16);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+    }
+    .credit-badge { font-size: 0.78rem; color: #f7df94; font-weight: 700; letter-spacing: 0.2px; }
+    .credit-name { font-size: 1.15rem; font-weight: 800; margin-top: 0.15rem; }
+    .credit-phone {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    footer { background: #093226; color: #d8e7e2; text-align: center; padding: 1.8rem 1rem; font-size: 0.88rem; }
+    footer a { color: #f7df94; margin: 0 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span>بسم الله الرحمن الرحیم</span>
+      <span>هماهنگی: مرتضی حسین‌زاده | <span class="ltr">09159125295</span></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">
+        <img src="logo.jpg" alt="لوگوی هیئات مذهبی مهاجرین خراسان رضوی" />
+        <div>
+          <div class="brand-title">هیئات مذهبی مهاجرین خراسان رضوی</div>
+          <div class="brand-sub">مشهد مقدس — همگام‌سازی خودکار ساعتی</div>
+        </div>
+      </a>
+      <nav>
+        <a href="#feed">برنامه‌ها</a>
+        <a href="#coord">هماهنگی</a>
+        <a class="btn-wa" href="https://wa.me/989159125295" target="_blank" rel="noopener">واتساپ هماهنگی</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="hero-logo" src="logo.jpg" alt="لوگوی مجموعه" />
+      <h1>هیئات مذهبی مهاجرین خراسان رضوی</h1>
+      <p>ساماندهی، اطلاع‌رسانی و انعکاس برنامه‌های فرهنگی، مذهبی و اجتماعی هیئات و تشکل‌های مهاجرین افغانستانی مقیم استان خراسان رضوی</p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="https://eitaa.com/hayaat_mohajerin" target="_blank" rel="noopener">کانال ایتا</a>
+        <a class="btn-ghost" href="https://splus.ir/hayaat_mohajerin_mashhad" target="_blank" rel="noopener">کانال سروش</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="feed" class="container">
+    <div class="section-head">
+      <h2 class="section-title">آخرین برنامه‌های کانال ایتا</h2>
+      <span id="sync-status" class="sync-pill">به‌روزرسانی خودکار: هر ۱ ساعت</span>
+    </div>
+    <div id="posts-grid" class="grid">
+      <div class="card">
+        <h3>در انتظار همگام‌سازی</h3>
+        <p>پس از فعال شدن GitHub Actions، مطالب کانال ایتا به‌صورت خودکار در این بخش نمایش داده می‌شوند.</p>
+        <a class="card-link" href="https://eitaa.com/hayaat_mohajerin" target="_blank" rel="noopener">مشاهده مستقیم در ایتا ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="coord" class="container">
+    <h2 class="section-title" style="margin-bottom: 1rem;">هماهنگی و ارسال برنامه‌ها</h2>
+    <div class="coord-box">
+      <div>
+        <p><strong>شرط انتشار:</strong> هماهنگی با مدیر مجموعه جهت درج برنامه‌ها</p>
+        <p><strong>مدیر هماهنگی:</strong> جناب آقای مرتضی حسین‌زاده</p>
+        <p><strong>شماره واتساپ:</strong> <span class="ltr">09159125295</span></p>
+      </div>
+      <a class="btn-wa" href="https://wa.me/989159125295?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AC%D9%87%D8%AA%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87%20%D9%87%DB%8C%D8%A6%D8%AA%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85." target="_blank" rel="noopener">
+        شروع گفتگو در واتساپ
+      </a>
+    </div>
+  </section>
+
+  <div class="credit-section">
+    <div class="credit-card">
+      <div>
+        <div class="credit-badge">امضای فنی و توسعه</div>
+        <div class="credit-name">طراحی و ساخت توسط حسنی</div>
+      </div>
+      <a class="credit-phone" href="tel:09382049585">09382049585</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>مجموعه هیئات مذهبی مهاجرین خراسان رضوی — مشهد مقدس</p>
+    <p style="margin-top:0.4rem;">
+      <a href="https://eitaa.com/hayaat_mohajerin" target="_blank" rel="noopener">ایتا</a> |
+      <a href="https://splus.ir/hayaat_mohajerin_mashhad" target="_blank" rel="noopener">سروش</a> |
+      <a href="https://wa.me/989159125295" target="_blank" rel="noopener">واتساپ</a>
+    </p>
+  </footer>
+
+  <script>
+    async function loadPosts() {
+      try {
+        const res = await fetch(`./posts.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const posts = Array.isArray(data) ? data : (data.posts || []);
+        if (data.updated_at) {
+          document.getElementById("sync-status").textContent = `آخرین همگام‌سازی: ${data.updated_at}`;
+        }
+        if (!posts.length) return;
+
+        const grid = document.getElementById("posts-grid");
+        grid.innerHTML = posts.slice(0, 12).map(p => `
+          <article class="card">
+            <div>
+              <h3>${p.title || "برنامه هیئت"}</h3>
+              <p style="margin-top:0.4rem;">${p.text || ""}</p>
+            </div>
+            <div>
+              ${p.date ? `<div class="card-meta">${p.date}</div>` : ""}
+              <a class="card-link" href="${p.link || "https://eitaa.com/hayaat_mohajerin"}" target="_blank" rel="noopener">مشاهده در ایتا ←</a>
+            </div>
+          </article>
+        `).join("");
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    loadPosts();
+  </script>
+</body>
+</html>
