@@ -1,6 +1,8 @@
 import datetime
+import hashlib
 import html
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -41,6 +43,28 @@ def find_image(box):
     return ""
 
 
+def save_image(url):
+    """عکس را در پوشه images ذخیره می‌کند تا همه مرورگرها آن را ببینند."""
+    if not url:
+        return ""
+    name = "images/" + hashlib.md5(url.split("?")[0].encode()).hexdigest() + ".jpg"
+    if os.path.exists(name):
+        return name
+    try:
+        req = urllib.request.Request(url, headers={**HEADERS, "Referer": URL})
+        with urllib.request.urlopen(req, timeout=25) as res:
+            data = res.read()
+        # فقط فایل‌هایی که واقعاً عکس هستند ذخیره می‌شوند
+        if not (data.startswith((b"\xff\xd8", b"\x89PNG", b"GIF8")) or data[8:12] == b"WEBP"):
+            raise ValueError("not an image")
+        with open(name, "wb") as f:
+            f.write(data)
+        return name
+    except Exception as e:
+        print("عکس دانلود نشد:", url, e)
+        return url
+
+
 def split_title(lines):
     """خط اول عنوان می‌شود و بقیه متن."""
     first = lines[0]
@@ -58,6 +82,7 @@ TEXT = ".etme_widget_message_text, .tgme_widget_message_text, [class*='message_t
 boxes = soup.select(".etme_widget_message, .tgme_widget_message") or soup.select(TEXT)
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
+os.makedirs("images", exist_ok=True)
 posts = []
 seen = set()
 # آخرین پیام صفحه جدیدترین است، پس از آخر به اول می‌خوانیم
@@ -74,7 +99,7 @@ for box in reversed(boxes):
         "id": len(posts) + 1,
         "title": html.escape(title),
         "text": html.escape(text),
-        "image": html.escape(image),
+        "image": html.escape(save_image(image)),
         "link": URL,
     })
     if len(posts) == 15:
@@ -84,5 +109,10 @@ for box in reversed(boxes):
 if posts:
     with open("posts.json", "w", encoding="utf-8") as f:
         json.dump({"source": URL, "updated_at": now, "posts": posts}, f, ensure_ascii=False, indent=2)
+    # عکس پست‌های قدیمی پاک می‌شود تا مخزن سنگین نشود
+    used = {p["image"] for p in posts}
+    for file in os.listdir("images"):
+        if "images/" + file not in used:
+            os.remove("images/" + file)
 else:
     print("هیچ پستی پیدا نشد؛ posts.json تغییر نکرد.")
