@@ -113,6 +113,7 @@ section{scroll-margin-top:80px}
 .credit a.order{display:block}
 .order .ltr{font-size:1.1rem}
 #posts-grid .post-img{display:block;width:100%;height:auto;border-radius:18px;margin-bottom:.8rem}
+.top-links a.on{color:#f7df8c;border-bottom:2px solid #f7df8c}
 </style>
 </head>
 <body>
@@ -198,10 +199,21 @@ section{scroll-margin-top:80px}
   <a href="#ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.500 4.3 1.100 6.100L12 16.900l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.8z"/></svg>طراحی</a>
 </nav>
 <script>
-document.querySelectorAll('.dock a[href^="#"]').forEach(a => a.addEventListener("click", () => {
-  document.querySelector(".dock a.on")?.classList.remove("on");
-  a.classList.add("on");
-}));
+// دکمه منو متناسب با بخشی که دیده می‌شود روشن می‌شود
+const menu = document.querySelectorAll(".dock a, .top-links a");
+function spy() {
+  let current = "#";
+  menu.forEach(a => {
+    const id = a.getAttribute("href");
+    const el = id.length > 1 && document.querySelector(id);
+    if (el && el.getBoundingClientRect().top <= innerHeight * 0.4) current = id;
+  });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 5) current = "#ads";
+  menu.forEach(a => a.classList.toggle("on", a.getAttribute("href") === current));
+}
+addEventListener("scroll", spy, { passive: true });
+addEventListener("resize", spy);
+spy();
 </script>
 <script>
 const fa = o => new Intl.DateTimeFormat("fa-IR-u-ca-persian", { timeZone: "Asia/Tehran", ...o });
