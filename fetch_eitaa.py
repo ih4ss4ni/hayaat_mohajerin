@@ -2,6 +2,7 @@ import datetime
 import html
 import json
 import re
+import urllib.parse
 import urllib.request
 from bs4 import BeautifulSoup
 
@@ -29,6 +30,17 @@ def clean(el):
     return lines
 
 
+def find_image(box):
+    """نشانی اولین عکس پست؛ اگر عکس نداشته باشد خالی برمی‌گرداند."""
+    for el in box.select("[class*='photo_wrap'], [class*='message_photo']"):
+        found = re.search(r"url\(['\"]?([^'\")]+)", el.get("style", ""))
+        img = el if el.name == "img" else el.find("img")
+        src = found.group(1) if found else (img.get("src") if img else "")
+        if src:
+            return urllib.parse.urljoin(URL, src)
+    return ""
+
+
 def split_title(lines):
     """خط اول عنوان می‌شود و بقیه متن."""
     first = lines[0]
@@ -42,23 +54,27 @@ req = urllib.request.Request(URL, headers=HEADERS)
 page = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", errors="ignore")
 soup = BeautifulSoup(page, "html.parser")
 
-messages = soup.select(".etme_widget_message_text, .tgme_widget_message_text, [class*='message_text']")
+TEXT = ".etme_widget_message_text, .tgme_widget_message_text, [class*='message_text']"
+boxes = soup.select(".etme_widget_message, .tgme_widget_message") or soup.select(TEXT)
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 posts = []
 seen = set()
 # آخرین پیام صفحه جدیدترین است، پس از آخر به اول می‌خوانیم
-for el in reversed(messages):
-    lines = clean(el)
-    key = " ".join(lines)
-    if not lines or key in seen:
+for box in reversed(boxes):
+    image = find_image(box)
+    el = box if "message_text" in " ".join(box.get("class", [])) else box.select_one(TEXT)
+    lines = clean(el) if el else []
+    key = (" ".join(lines), image)
+    if not (lines or image) or key in seen:
         continue
     seen.add(key)
-    title, text = split_title(lines)
+    title, text = split_title(lines) if lines else ("برنامه هیئت", "")
     posts.append({
         "id": len(posts) + 1,
         "title": html.escape(title),
         "text": html.escape(text),
+        "image": html.escape(image),
         "link": URL,
     })
     if len(posts) == 15:

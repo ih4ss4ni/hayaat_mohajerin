@@ -112,6 +112,7 @@ section{scroll-margin-top:80px}
 .services small{font-weight:400;font-size:.75rem}
 .credit a.order{display:block}
 .order .ltr{font-size:1.1rem}
+#posts-grid .post-img{display:block;width:100%;height:auto;border-radius:18px;margin-bottom:.8rem}
 </style>
 </head>
 <body>
@@ -228,6 +229,7 @@ async function loadPosts() {
     const grid = document.getElementById("posts-grid");
     grid.innerHTML = posts.slice(0, 12).map((p, i) => `
       <article class="card" ${i >= 6 ? "hidden" : ""}>
+        ${p.image ? `<img class="post-img" src="${p.image}" alt="تصویر برنامه" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
         <h3>${p.title || "برنامه هیئت"}</h3>
         <p class="clamp">${p.text || ""}</p>
       </article>`).join("");
