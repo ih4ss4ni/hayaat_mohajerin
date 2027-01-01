@@ -116,6 +116,8 @@ section{scroll-margin-top:80px}
 .top-links a.on{color:#f7df8c;border-bottom:2px solid #f7df8c}
 .hero{padding-left:.5rem;padding-right:.5rem}
 .hero h1{white-space:nowrap;font-size:min(3.5vw,1.3rem)}
+.loader{grid-column:1/-1;justify-self:center;width:52px;height:52px;margin:2rem 0;border-radius:50%;border:5px solid #dcefe6;border-top-color:var(--g);border-right-color:var(--gold);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -137,8 +139,8 @@ section{scroll-margin-top:80px}
     </div>
   </section>
   <section id="feed">
-    <div class="head"><h2>آخرین برنامه‌ها</h2><span id="sync-status">به‌روزرسانی خودکار هر ساعت</span></div>
-    <div id="posts-grid" class="grid"><div class="card"><p>هنوز برنامه‌ای دریافت نشده است.</p></div></div>
+    <div class="head"><h2>آخرین برنامه‌ها</h2><button id="notify" class="btn gold" hidden>🔔 فعال کردن اعلان</button><span id="sync-status">به‌روزرسانی خودکار هر ساعت</span></div>
+    <div id="posts-grid" class="grid"><div class="loader" role="status" aria-label="در حال بارگذاری"></div></div>
     <button id="show-all" class="btn" hidden>نمایش برنامه‌های بیشتر</button>
   </section>
   <section id="coord">
@@ -281,7 +283,52 @@ function addMore(el) {
   };
   el.after(b);
 }
-loadPosts();
+loadPosts().finally(() => {
+  const l = document.querySelector("#posts-grid .loader");
+  if (l) l.outerHTML = '<div class="card"><p>هنوز برنامه‌ای دریافت نشده است.</p></div>';
+});
+</script>
+<script>
+// اعلان برنامه جدید (تا وقتی سایت باز است)
+(async () => {
+  const btn = document.getElementById("notify");
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
+  const reg = await navigator.serviceWorker.register("sw.js").catch(() => null);
+  if (!reg) return;
+
+  const read = () => { try { return localStorage.getItem("lastPost"); } catch (e) { return null; } };
+  let last = read();
+
+  async function check() {
+    try {
+      const data = await (await fetch(`./posts.json?t=${Date.now()}`)).json();
+      const p = (Array.isArray(data) ? data : data.posts || [])[0];
+      if (!p) return;
+      const key = [p.title, p.text, p.image].join("|");
+      if (last && key !== last) {
+        if (Notification.permission === "granted") {
+          const t = document.createElement("textarea");
+          t.innerHTML = p.title || "برنامه جدید";
+          reg.showNotification("برنامه جدید هیئت", { body: t.value, icon: "logo.jpg", dir: "rtl" });
+        }
+        loadPosts();
+      }
+      last = key;
+      try { localStorage.setItem("lastPost", key); } catch (e) {}
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function show() {
+    btn.hidden = Notification.permission === "granted";
+    if (Notification.permission === "denied") btn.textContent = "اعلان در تنظیمات مرورگر بسته است";
+  }
+  btn.onclick = async () => { await Notification.requestPermission(); show(); };
+  show();
+  check();
+  setInterval(check, 5 * 60 * 1000);
+})();
 </script>
 </body>
 </html>
