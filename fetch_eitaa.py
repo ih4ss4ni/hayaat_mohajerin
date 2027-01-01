@@ -34,10 +34,10 @@ def clean(el):
 
 def find_image(box):
     """نشانی اولین عکس پست؛ اگر عکس نداشته باشد خالی برمی‌گرداند."""
-    for el in box.select("[class*='photo_wrap'], [class*='message_photo']"):
+    for el in box.select("[class*='photo_wrap'], [class*='message_photo'], [class*='video_thumb'], video[poster]"):
         found = re.search(r"url\(['\"]?([^'\")]+)", el.get("style", ""))
         img = el if el.name == "img" else el.find("img")
-        src = found.group(1) if found else (img.get("src") if img else "")
+        src = found.group(1) if found else (img.get("src") if img else el.get("poster", ""))
         if src:
             return urllib.parse.urljoin(URL, src)
     return ""
@@ -65,6 +65,12 @@ def save_image(url):
         return url
 
 
+def post_link(box):
+    """نشانی خود پست در ایتا؛ اگر پیدا نشد نشانی کانال."""
+    a = box.select_one("a[class*='message_date']")
+    return urllib.parse.urljoin(URL, a["href"]) if a and a.get("href") else URL
+
+
 def split_title(lines):
     """خط اول عنوان می‌شود و بقیه متن."""
     first = lines[0]
@@ -88,10 +94,11 @@ seen = set()
 # آخرین پیام صفحه جدیدترین است، پس از آخر به اول می‌خوانیم
 for box in reversed(boxes):
     image = find_image(box)
+    video = bool(box.select_one("video, [class*='video_player'], [class*='video_thumb'], [class*='video_wrap']"))
     el = box if "message_text" in " ".join(box.get("class", [])) else box.select_one(TEXT)
     lines = clean(el) if el else []
-    key = (" ".join(lines), image)
-    if not (lines or image) or key in seen:
+    key = (" ".join(lines), image, post_link(box) if video else "")
+    if not (lines or image or video) or key in seen:
         continue
     seen.add(key)
     title, text = split_title(lines) if lines else ("برنامه هیئت", "")
@@ -100,7 +107,8 @@ for box in reversed(boxes):
         "title": html.escape(title),
         "text": html.escape(text),
         "image": html.escape(save_image(image)),
-        "link": URL,
+        "video": video,
+        "link": html.escape(post_link(box)),
     })
     if len(posts) == 15:
         break
