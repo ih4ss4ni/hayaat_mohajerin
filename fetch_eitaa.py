@@ -68,7 +68,10 @@ def save_image(url):
 def post_link(box):
     """نشانی خود پست در ایتا؛ اگر پیدا نشد نشانی کانال."""
     a = box.select_one("a[class*='message_date']")
-    return urllib.parse.urljoin(URL, a["href"]) if a and a.get("href") else URL
+    if a and a.get("href"):
+        return urllib.parse.urljoin(URL, a["href"])
+    post = box.get("data-post")
+    return "https://eitaa.com/" + post if post else URL
 
 
 def split_title(lines):
@@ -94,7 +97,7 @@ seen = set()
 # آخرین پیام صفحه جدیدترین است، پس از آخر به اول می‌خوانیم
 for box in reversed(boxes):
     image = find_image(box)
-    video = bool(box.select_one("video, [class*='video_player'], [class*='video_thumb'], [class*='video_wrap']"))
+    video = bool(box.select_one("video, [class*='video_player'], [class*='video_thumb'], [class*='video_wrap'], [class*='not_supported_label'], .open_in_eitaa"))
     el = box if "message_text" in " ".join(box.get("class", [])) else box.select_one(TEXT)
     lines = clean(el) if el else []
     key = (" ".join(lines), image, post_link(box) if video else "")
@@ -116,7 +119,13 @@ for box in reversed(boxes):
 # اگر چیزی دریافت نشد، پست‌های قبلی پاک نشوند
 if posts:
     with open("posts.json", "w", encoding="utf-8") as f:
-        json.dump({"source": URL, "updated_at": now, "posts": posts}, f, ensure_ascii=False, indent=2)
+        # برای عیب‌یابی: اگر ویدیویی پیدا نشد، بخشی از کد صفحه ثبت می‌شود
+        debug = ""
+        if not any(p["video"] for p in posts):
+            debug = re.sub(r"base64,[^'\")]+", "base64,...", page)
+            at = debug.find("video_")
+            debug = debug[max(at - 600, 0):at + 1500] if at >= 0 else "no video in page"
+        json.dump({"version": 3, "debug": debug, "source": URL, "updated_at": now, "posts": posts}, f, ensure_ascii=False, indent=2)
     # عکس پست‌های قدیمی پاک می‌شود تا مخزن سنگین نشود
     used = {p["image"] for p in posts}
     for file in os.listdir("images"):
